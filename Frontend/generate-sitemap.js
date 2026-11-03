@@ -1,5 +1,5 @@
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
 
 const DOMAIN = 'https://www.cubtaik.fr';
 const today = new Date().toISOString().split('T')[0];

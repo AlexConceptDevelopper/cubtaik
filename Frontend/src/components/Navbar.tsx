@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 export const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -7,9 +8,8 @@ export const Navbar: React.FC = () => {
     <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-900 text-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         
-        {/* Brand / Logo + Texte bien grand et lisible */}
-        <a href="#" className="flex items-center gap-3.5 group">
-          {/* Conteneur de l'icône agrandi */}
+        {/* Brand / Logo */}
+        <Link to="/" className="flex items-center gap-3.5 group">
           <div className="h-10 w-10 sm:h-11 sm:w-11 flex items-center justify-center shrink-0">
             <img 
               src="/cubtaik-favicon-256.png" 
@@ -18,21 +18,20 @@ export const Navbar: React.FC = () => {
             />
           </div>
 
-          {/* Nom de la marque en vrai texte Tech ultra-pro */}
           <span className="font-extrabold text-2xl sm:text-3xl tracking-widest text-slate-100 group-hover:text-emerald-400 transition-colors font-mono">
             CUB<span className="text-emerald-400">TAIK</span>
           </span>
-        </a>
+        </Link>
 
         {/* Navigation Desktop */}
         <nav className="hidden md:flex items-center gap-8 text-xs font-mono tracking-widest text-slate-300">
-          <a href="#projets" className="hover:text-emerald-400 transition-colors uppercase">
+          <a href="/#projets" className="hover:text-emerald-400 transition-colors uppercase">
             // Réalisations
           </a>
-          <a href="#actualites" className="hover:text-emerald-400 transition-colors uppercase">
+          <Link to="/blog" className="hover:text-emerald-400 transition-colors uppercase">
             // Tech_Feed
-          </a>
-          <a href="#a-propos" className="hover:text-emerald-400 transition-colors uppercase">
+          </Link>
+          <a href="/#a-propos" className="hover:text-emerald-400 transition-colors uppercase">
             // Studio
           </a>
           <a
@@ -62,13 +61,13 @@ export const Navbar: React.FC = () => {
       {/* Menu Mobile */}
       {isMenuOpen && (
         <div className="md:hidden border-b border-slate-900 bg-slate-950 px-4 pt-2 pb-6 flex flex-col gap-4 text-slate-300 font-mono text-sm">
-          <a href="#projets" onClick={() => setIsMenuOpen(false)} className="hover:text-emerald-400 py-1 uppercase">
+          <a href="/#projets" onClick={() => setIsMenuOpen(false)} className="hover:text-emerald-400 py-1 uppercase">
             // Réalisations
           </a>
-          <a href="#actualites" onClick={() => setIsMenuOpen(false)} className="hover:text-emerald-400 py-1 uppercase">
+          <Link to="/blog" onClick={() => setIsMenuOpen(false)} className="hover:text-emerald-400 py-1 uppercase">
             // Tech_Feed
-          </a>
-          <a href="#a-propos" onClick={() => setIsMenuOpen(false)} className="hover:text-emerald-400 py-1 uppercase">
+          </Link>
+          <a href="/#a-propos" onClick={() => setIsMenuOpen(false)} className="hover:text-emerald-400 py-1 uppercase">
             // Studio
           </a>
           <a

@@ -1,5 +1,5 @@
-import fs from 'fs';
-import path from 'path';
+const fs = require('fs');
+const path = require('path');
 
 const DOMAIN = 'https://www.cubtaik.fr';
 const today = new Date().toISOString().split('T')[0];
@@ -10,7 +10,6 @@ const staticPages = [
 ];
 
 function generateSitemap() {
-  // 1. Scanner automatiquement le dossier src/data/blog depuis le frontend
   const articlesDir = path.resolve('src/data/blog');
   let articleSlugs = [];
 
@@ -21,7 +20,6 @@ function generateSitemap() {
       .map((file) => file.replace(/\.(tsx|ts)$/, ''));
   }
 
-  // 2. Construction du fichier XML
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -54,7 +52,6 @@ function generateSitemap() {
 
 </urlset>`;
 
-  // 3. Écriture dans le dossier public du frontend
   const publicDir = path.resolve('public');
   if (!fs.existsSync(publicDir)) {
     fs.mkdirSync(publicDir);

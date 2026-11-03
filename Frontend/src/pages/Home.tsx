@@ -19,6 +19,7 @@ export const Home: React.FC = () => {
       "@type": "Person",
       "name": "Alexandre Cubizolle"
     },
+    "taxID": "109752832",
     "publishingPrinciples": "https://www.cubtaik.fr/",
     "knowsAbout": ["Full-Stack Development", "Java Spring Boot", "React", "TypeScript", "SaaS Architecture", "SEO Optimization"],
     "brand": [
@@ -29,6 +30,14 @@ export const Home: React.FC = () => {
       {
         "@type": "Brand",
         "name": "BuyLogic"
+      },
+      {
+        "@type": "Brand",
+        "name": "Permis du père noël"
+      },
+      {
+        "@type": "Brand",
+        "name": "Lettre petite souris"
       }
     ]
   };
@@ -39,7 +48,7 @@ export const Home: React.FC = () => {
         <title>CubTaik – Studio de Création Logicielle & SaaS Indépendant</title>
         <meta
           name="description"
-          content="CubTaik est le studio indépendant qui conçoit, développe et propulse un écosystème de produits numériques, micro-services et applications Web (SolvHub, BuyLogic)."
+          content="CubTaik est le studio de création logicielle et SaaS indépendant fondé par Alexandre Cubizolle, propulsant des produits et micro-services Web (SolvHub, BuyLogic, Permis du Père Noël)."
         />
         <link rel="canonical" href="https://www.cubtaik.fr/" />
         
@@ -71,7 +80,7 @@ export const Home: React.FC = () => {
             </h1>
 
             <p className="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto font-normal leading-relaxed">
-              CubTaik est l'entité centrale qui conçoit, développe et propulse des micro-services Web axés sur la simplicité et l'expérience utilisateur.
+              <strong className="text-slate-200 font-semibold">CubTaik</strong> est le studio de création logicielle et SaaS indépendant fondé par <strong className="text-slate-200 font-semibold">Alexandre Cubizolle</strong>. Nous concevons et propulsons un écosystème de produits numériques et micro-services Web, incluant <span className="text-emerald-400 font-medium">SolvHub</span>, <span className="text-emerald-400 font-medium">BuyLogic</span>, <span className="text-emerald-400 font-medium">Permis du Père Noël</span> et <span className="text-emerald-400 font-medium">Lettre Petite Souris</span>.
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">

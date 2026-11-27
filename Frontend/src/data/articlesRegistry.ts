@@ -1,9 +1,9 @@
 import type { Article } from "../types/blog";
 import { article as pdfArticle } from "./blog/pdf-pixel-perfect-spring-boot-playwright";
-// Plus tard, tu pourras importer d'autres articles ici :
-// import { article as anotherArticle } from "./blog/mon-autre-article";
+import { article as multiSitesArticle } from "./blog/gerer-plusieurs-sites-en-solo-realite-technique";
 
 export const allArticles: Article[] = [
+  multiSitesArticle,
   pdfArticle,
 ];
 

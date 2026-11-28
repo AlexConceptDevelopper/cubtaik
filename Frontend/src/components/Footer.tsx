@@ -22,6 +22,11 @@ export const Footer: React.FC = () => {
           <h4 className="text-slate-200 font-semibold mb-3">Nos Projets</h4>
           <ul className="space-y-2 text-xs">
             <li>
+              <a href="https://www.djplace.fr" target="_blank" rel="noreferrer" className="hover:text-emerald-400 transition-colors">
+                DJPlace ↗
+              </a>
+            </li>
+            <li>
               <a href="https://www.buylogic.fr" target="_blank" rel="noreferrer" className="hover:text-emerald-400 transition-colors">
                 BuyLogic ↗
               </a>

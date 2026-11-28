@@ -3,6 +3,10 @@ import React, { useState } from 'react';
 // =====================================================================
 // DÉFINITION DES CHEMINS D'IMAGES
 // =====================================================================
+const IMG_DJPLACE_MAIN = "/projects/djplace-main.png";
+const IMG_DJPLACE_PREVIEW1 = "/projects/djplace-preview-1.png";
+const IMG_DJPLACE_PREVIEW2 = "/projects/djplace-preview-2.png";
+
 const IMG_BUYLOGIC_MAIN = "/projects/buylogic-main.png";
 const IMG_BUYLOGIC_PREVIEW1 = "/projects/buylogic-preview-1.png";
 const IMG_BUYLOGIC_PREVIEW2 = "/projects/buylogic-preview-2.png";
@@ -19,8 +23,11 @@ const IMG_SOLVHUB_MAIN = "/projects/solvhub-main.png";
 const IMG_SOLVHUB_PREVIEW1 = "/projects/solvhub-preview-1.png";
 const IMG_SOLVHUB_PREVIEW2 = "/projects/solvhub-preview-2.png";
 
+const FALLBACK_IMG = "/cubtaik-favicon-256.png";
+
 interface Project {
   id: string;
+  anchorId: string;
   title: string;
   domain: string;
   status: string;
@@ -36,7 +43,23 @@ interface Project {
 
 const PROJECTS_DATA: Project[] = [
   {
+    id: 'djplace',
+    anchorId: 'projet-djplace',
+    title: 'DJPlace',
+    domain: 'djplace.fr',
+    status: 'EN COURS',
+    description: "Plateforme dédiée à l'univers DJ et à l'événementiel musical développée sous l'écosystème CubTaik. Architecture web moderne pensée pour connecter acteurs, événements et outils dédiés.",
+    tags: ['React TSX', 'Spring Boot', 'PostgreSQL', 'Tailwind CSS'],
+    url: 'https://www.djplace.fr',
+    images: {
+      main: IMG_DJPLACE_MAIN,
+      preview1: IMG_DJPLACE_PREVIEW1,
+      preview2: IMG_DJPLACE_PREVIEW2,
+    },
+  },
+  {
     id: 'buylogic',
+    anchorId: 'projet-buylogic',
     title: 'BuyLogic',
     domain: 'buylogic.fr',
     status: 'PRODUCTION',
@@ -51,6 +74,7 @@ const PROJECTS_DATA: Project[] = [
   },
   {
     id: 'solvhub',
+    anchorId: 'projet-solvhub',
     title: 'SolvHub',
     domain: 'solvhub.fr',
     status: 'PRODUCTION',
@@ -65,6 +89,7 @@ const PROJECTS_DATA: Project[] = [
   },
   {
     id: 'lettre-petite-souris',
+    anchorId: 'projet-lettre-petite-souris',
     title: 'Lettre Petite Souris',
     domain: 'lettrepetitesouris.fr',
     status: 'PRODUCTION',
@@ -79,6 +104,7 @@ const PROJECTS_DATA: Project[] = [
   },
   {
     id: 'permis-pere-noel',
+    anchorId: 'projet-permis-du-pere-noel',
     title: 'Permis du Père Noël',
     domain: 'permisduperenoel.fr',
     status: 'PRODUCTION',
@@ -97,6 +123,15 @@ export const ProjectsShowcase: React.FC = () => {
   // État pour gérer la modale de zoom d'image
   const [activeImage, setActiveImage] = useState<string | null>(null);
 
+  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const img = e.currentTarget;
+    if (img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = 'true';
+    img.src = FALLBACK_IMG;
+    img.classList.remove('object-cover', 'w-full', 'h-full');
+    img.classList.add('object-contain', 'w-28', 'h-28', 'm-auto');
+  };
+
   return (
     <section id="projets" className="py-24 border-t border-slate-900 bg-slate-950 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -112,8 +147,9 @@ export const ProjectsShowcase: React.FC = () => {
         <div className="space-y-24">
           {PROJECTS_DATA.map((project) => (
             <article 
-              key={project.id} 
-              className="p-8 sm:p-10 rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-emerald-500/40 transition-all duration-300 group"
+              key={project.id}
+              id={project.anchorId}
+              className="scroll-mt-24 p-8 sm:p-10 rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-emerald-500/40 transition-all duration-300 group"
             >
               {/* GRILLE D'IMAGES (Grosse image à gauche + 2 en colonne à droite) */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
@@ -121,11 +157,12 @@ export const ProjectsShowcase: React.FC = () => {
                 {/* Image principale (2 colonnes) - Cliquable */}
                 <div 
                   onClick={() => setActiveImage(project.images.main)}
-                  className="lg:col-span-2 rounded-2xl overflow-hidden border border-slate-800/80 bg-slate-950 aspect-[16/10] cursor-pointer relative group/img shadow-md"
+                  className="lg:col-span-2 rounded-2xl overflow-hidden border border-slate-800/80 bg-slate-950 aspect-[16/10] cursor-pointer relative group/img shadow-md flex"
                 >
                   <img 
                     src={project.images.main} 
                     alt={`Capture principale de ${project.title} - ${project.domain}`} 
+                    onError={handleImageError}
                     className="w-full h-full object-cover object-top group-hover/img:scale-[1.02] transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-xs font-mono text-emerald-400">
@@ -137,11 +174,12 @@ export const ProjectsShowcase: React.FC = () => {
                 <div className="grid grid-cols-2 lg:grid-cols-1 gap-4">
                   <div 
                     onClick={() => setActiveImage(project.images.preview1)}
-                    className="rounded-xl overflow-hidden border border-slate-800/80 bg-slate-950 aspect-[16/10] lg:aspect-[16/9] cursor-pointer relative group/img shadow-md"
+                    className="rounded-xl overflow-hidden border border-slate-800/80 bg-slate-950 aspect-[16/10] lg:aspect-[16/9] cursor-pointer relative group/img shadow-md flex"
                   >
                     <img 
                       src={project.images.preview1} 
                       alt={`Aperçu 1 de ${project.title}`} 
+                      onError={handleImageError}
                       className="w-full h-full object-cover object-top group-hover/img:scale-[1.02] transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-[10px] font-mono text-emerald-400">
@@ -151,11 +189,12 @@ export const ProjectsShowcase: React.FC = () => {
 
                   <div 
                     onClick={() => setActiveImage(project.images.preview2)}
-                    className="rounded-xl overflow-hidden border border-slate-800/80 bg-slate-950 aspect-[16/10] lg:aspect-[16/9] cursor-pointer relative group/img shadow-md"
+                    className="rounded-xl overflow-hidden border border-slate-800/80 bg-slate-950 aspect-[16/10] lg:aspect-[16/9] cursor-pointer relative group/img shadow-md flex"
                   >
                     <img 
                       src={project.images.preview2} 
                       alt={`Aperçu 2 de ${project.title}`} 
+                      onError={handleImageError}
                       className="w-full h-full object-cover object-top group-hover/img:scale-[1.02] transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-[10px] font-mono text-emerald-400">
@@ -237,6 +276,7 @@ export const ProjectsShowcase: React.FC = () => {
             <img 
               src={activeImage} 
               alt="Aperçu agrandi du projet" 
+              onError={handleImageError}
               className="max-w-full max-h-[85vh] object-contain rounded-xl border border-slate-800 shadow-2xl bg-slate-900"
             />
           </div>

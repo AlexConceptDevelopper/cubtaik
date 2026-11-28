@@ -25,6 +25,11 @@ export const Home: React.FC = () => {
     "brand": [
       {
         "@type": "Brand",
+        "name": "DJPlace",
+        "url": "https://www.djplace.fr"
+      },
+      {
+        "@type": "Brand",
         "name": "SolvHub"
       },
       {
@@ -48,7 +53,7 @@ export const Home: React.FC = () => {
         <title>CubTaik – Studio de Création Logicielle & SaaS Indépendant</title>
         <meta
           name="description"
-          content="CubTaik est le studio de création logicielle et SaaS indépendant fondé par Alexandre Cubizolle, propulsant des produits et micro-services Web (SolvHub, BuyLogic, Permis du Père Noël)."
+          content="CubTaik est le studio de création logicielle et SaaS indépendant fondé par Alexandre Cubizolle, propulsant des produits et micro-services Web (DJPlace, SolvHub, BuyLogic, Permis du Père Noël)."
         />
         <link rel="canonical" href="https://www.cubtaik.fr/" />
         
@@ -80,7 +85,7 @@ export const Home: React.FC = () => {
             </h1>
 
             <p className="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto font-normal leading-relaxed">
-              <strong className="text-slate-200 font-semibold">CubTaik</strong> est le studio de création logicielle et SaaS indépendant fondé par <strong className="text-slate-200 font-semibold">Alexandre Cubizolle</strong>. Nous concevons et propulsons un écosystème de produits numériques et micro-services Web, incluant <span className="text-emerald-400 font-medium">SolvHub</span>, <span className="text-emerald-400 font-medium">BuyLogic</span>, <span className="text-emerald-400 font-medium">Permis du Père Noël</span> et <span className="text-emerald-400 font-medium">Lettre Petite Souris</span>.
+              <strong className="text-slate-200 font-semibold">CubTaik</strong> est le studio de création logicielle et SaaS indépendant fondé par <strong className="text-slate-200 font-semibold">Alexandre Cubizolle</strong>. Nous concevons et propulsons un écosystème de produits numériques et micro-services Web, incluant <span className="text-emerald-400 font-medium">DJPlace</span>, <span className="text-emerald-400 font-medium">SolvHub</span>, <span className="text-emerald-400 font-medium">BuyLogic</span>, <span className="text-emerald-400 font-medium">Permis du Père Noël</span> et <span className="text-emerald-400 font-medium">Lettre Petite Souris</span>.
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">

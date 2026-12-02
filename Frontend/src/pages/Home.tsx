@@ -12,6 +12,7 @@ export const Home: React.FC = () => {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "CubTaik",
+    "alternateName": ["CubTaik", "cubtaik"],
     "url": "https://www.cubtaik.fr",
     "logo": "https://www.cubtaik.fr/cubtaik-favicon-32.png",
     "description": "Studio indépendant de création de logiciels, SaaS et micro-services Web.",
@@ -21,7 +22,14 @@ export const Home: React.FC = () => {
     },
     "taxID": "109752832",
     "publishingPrinciples": "https://www.cubtaik.fr/",
-    "knowsAbout": ["Full-Stack Development", "Java Spring Boot", "React", "TypeScript", "SaaS Architecture", "SEO Optimization"],
+    "knowsAbout": [
+      "Full-Stack Development",
+      "Java Spring Boot",
+      "React",
+      "TypeScript",
+      "SaaS Architecture",
+      "SEO Optimization"
+    ],
     "brand": [
       {
         "@type": "Brand",
@@ -30,19 +38,23 @@ export const Home: React.FC = () => {
       },
       {
         "@type": "Brand",
-        "name": "SolvHub"
+        "name": "SolvHub",
+        "url": "https://www.solvhub.fr"
       },
       {
         "@type": "Brand",
-        "name": "BuyLogic"
+        "name": "BuyLogic",
+        "url": "https://www.buylogic.fr"
       },
       {
         "@type": "Brand",
-        "name": "Permis du père noël"
+        "name": "Permis du père noël",
+        "url": "https://www.permisduperenoel.fr"
       },
       {
         "@type": "Brand",
-        "name": "Lettre petite souris"
+        "name": "Lettre petite souris",
+        "url": "https://www.lettrepetitesouris.fr"
       }
     ]
   };
@@ -53,16 +65,16 @@ export const Home: React.FC = () => {
         <title>CubTaik – Studio de Création Logicielle & SaaS Indépendant</title>
         <meta
           name="description"
-          content="CubTaik est le studio de création logicielle et SaaS indépendant fondé par Alexandre Cubizolle, propulsant des produits et micro-services Web (DJPlace, SolvHub, BuyLogic, Permis du Père Noël)."
+          content="CubTaik est le studio de création logicielle et SaaS indépendant fondé par Alexandre Cubizolle, propulsant des produits et micro-services Web (DJPlace, SolvHub, BuyLogic, Permis du Père Noël, Lettre Petite Souris)."
         />
         <link rel="canonical" href="https://www.cubtaik.fr/" />
-        
+
         {/* Schema.org JSON-LD */}
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
         </script>
       </Helmet>
-      
+
       <Navbar />
 
       <main className="flex-1">
